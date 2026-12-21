@@ -179,17 +179,36 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   // Buy buttons open Payhip's direct checkout for the Shop License. The Google Ads click id (if the visitor came
   // from an ad) rides along as checkout metadata, so the paid order can be matched to the ad click. No personal data.
   (function () {
-    function clickId() {
-      try { var u = new URLSearchParams(location.search); var g = u.get('gclid') || u.get('gbraid') || u.get('wbraid'); if (g) return g; } catch (e) {}
-      var m = document.cookie.match(/(?:^|; )_gcl_aw=([^;]+)/); if (m) { var p = decodeURIComponent(m[1]).split('.'); return p.slice(2).join('.'); }
-      m = document.cookie.match(/(?:^|; )_gcl_gb=([^;]+)/); if (m) { var q = decodeURIComponent(m[1]).split('.'); return q.slice(2).join('.'); }
-      return '';
+    function readCookieId(name) {
+      try {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]+)')); if (!m) return '';
+        var p = decodeURIComponent(m[1]).split('.');            // GCL.<timestamp>.<id>
+        return (p.length >= 3 && p[0] === 'GCL') ? p.slice(2).join('.') : '';
+      } catch (e) { return ''; }
     }
+    function clickId() {
+      try {
+        var u = new URLSearchParams(location.search);
+        var keys = ['gclid', 'gbraid', 'wbraid'];
+        for (var i = 0; i < keys.length; i++) { var v = u.get(keys[i]); if (v) return { type: keys[i], id: v }; }
+      } catch (e) {}
+      var g = readCookieId('_gcl_aw'); if (g) return { type: 'gclid', id: g };
+      var b = readCookieId('_gcl_gb'); if (b) return { type: 'gbraid', id: b };
+      return null;
+    }
+    function checkoutUrl() {
+      var c = clickId(), url = 'https://payhip.com/buy?link=52Vxg';
+      if (c && /^[\w-]{10,500}$/.test(c.id)) url += '&metadata[' + c.type + ']=' + encodeURIComponent(c.id);
+      return url;
+    }
+    function decorate() { var u = checkoutUrl(); [].forEach.call(document.querySelectorAll('a.buy-license'), function (a) { a.href = u; }); }
+    // Decorate on load (covers right-click / open in new tab) and again at click time (the tag may set its cookie late).
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
+    window.addEventListener('load', decorate);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a.buy-license');
       if (!a) return;
-      var id = clickId(), url = 'https://payhip.com/buy?link=52Vxg' + (/^[\w-]{10,}$/.test(id) ? '&metadata[gclid]=' + encodeURIComponent(id) : '');
-      a.href = url;
+      a.href = checkoutUrl();
       if (window.gtag) gtag('event', 'begin_checkout', { send_to: 'G-PQY0G9BDEN', currency: 'USD', value: 249.0, items: [{ item_id: '52Vxg', item_name: 'CUI Margin Marker Shop License', price: 249.0 }] });
     }, true);
   })();
