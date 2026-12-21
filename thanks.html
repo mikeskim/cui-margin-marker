@@ -15,21 +15,25 @@
   gtag('config', 'AW-18348056020');
 </script>
 <script>
-  // Purchase conversion: only when the visitor arrives from the Payhip checkout of the Shop License (the Payhip
-  // redirect is set for that product only), and only once per browser, so reloads and direct visits do not count.
+  // Purchase conversion for the Shop License. Payhip redirects here only for that product.
+  // Counts when the visitor arrives from the checkout (Payhip, or its PayPal/Stripe return), once per order:
+  // a reload or back-navigation within 30 minutes reuses the same transaction_id (Google de-duplicates it)
+  // and is suppressed once Google has confirmed receipt; a later, separate order counts again.
   (function () {
-    var fromPayhip = /(^|\.)payhip\.com$/i.test((function () { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })());
-    var key = 'cuimm_purchase_tx';
-    var already = null;
-    try { already = localStorage.getItem(key); } catch (e) {}
-    if (!fromPayhip || already) return;
-    var tx = 'cuimm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
-    try { localStorage.setItem(key, tx); } catch (e) {}
+    var ref = ''; try { ref = new URL(document.referrer).hostname; } catch (e) {}
+    if (!/(^|\.)(payhip\.com|paypal\.com|stripe\.com)$/i.test(ref)) return;
+    var WINDOW = 30 * 60 * 1000, now = Date.now(), st = null;
+    try { st = JSON.parse(localStorage.getItem('cuimm_purchase') || 'null'); } catch (e) {}
+    if (!st || now - st.t > WINDOW) st = { tx: 'cuimm-' + now + '-' + Math.random().toString(36).slice(2, 10), t: now, sent: false };
+    if (st.sent) return;
+    function save() { try { localStorage.setItem('cuimm_purchase', JSON.stringify(st)); } catch (e) {} }
+    save();
     gtag('event', 'conversion', {
       'send_to': 'AW-18348056020/AUSLCICoitEdENS7hK1E',
       'value': 249.0,
       'currency': 'USD',
-      'transaction_id': tx
+      'transaction_id': st.tx,
+      'event_callback': function () { st.sent = true; save(); }
     });
   })();
 </script>
