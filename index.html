@@ -70,7 +70,7 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 <header class="top"><div class="wrap">
   <a class="logo" href="#">CUI <span>Margin Marker</span></a>
   <nav><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-  <a class="btn primary small payhip-buy-button" href="https://payhip.com/b/52Vxg" data-theme="none" data-product="52Vxg">Buy - $249</a></nav>
+  <a class="btn primary small buy-license" href="https://payhip.com/buy?link=52Vxg" data-product="52Vxg">Buy - $249</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -78,7 +78,7 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
     <h1>Batch-mark drawing PDFs as CUI - without covering the title block.</h1>
     <p class="lead">Choose your markings once. The app adds the CUI banner to every sheet and your designation block and distribution statement to sheet 1 - in an added margin. Download the marked PDFs and one receipt for the batch.</p>
     <div class="cta">
-      <a class="btn primary payhip-buy-button" href="https://payhip.com/b/52Vxg" data-theme="none" data-product="52Vxg">Buy the Shop License - $249</a>
+      <a class="btn primary buy-license" href="https://payhip.com/buy?link=52Vxg" data-product="52Vxg">Buy the Shop License - $249</a>
       <a class="btn ghost" href="#demo">Try it free in your browser</a>
       <small>One-time purchase · unlimited batches at one site · 12 months of updates · no account needed</small>
     </div>
@@ -141,14 +141,14 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
     <div class="demo-bar"><span>CUI Margin Marker - live demo</span><span><a href="sample-drawing.pdf" download>Sample PDF</a> · <a href="demo.html" target="_blank" rel="noopener">Open full screen</a> · <a href="https://payhip.com/b/HMORd" target="_blank" rel="noopener">Download the offline demo</a></span></div>
     <iframe src="demo.html" title="CUI Margin Marker live demo"></iframe>
   </div>
-  <p class="cta" style="margin-top:22px"><a class="btn primary payhip-buy-button" href="https://payhip.com/b/52Vxg" data-theme="none" data-product="52Vxg">Like it? Get clean output - $249</a></p>
+  <p class="cta" style="margin-top:22px"><a class="btn primary buy-license" href="https://payhip.com/buy?link=52Vxg" data-product="52Vxg">Like it? Get clean output - $249</a></p>
 </div></section>
 
 <section class="alt" id="pricing"><div class="wrap">
   <h2>Simple pricing</h2><p class="sub">One-time purchase. No subscription required - the app keeps working even if you never renew updates.</p>
   <div class="pricing">
     <div class="card price"><h3>Demo</h3><div class="amt">Free</div><ul><li>Every feature</li><li>Output stamped "DEMO - NOT FOR USE"</li><li>Mark the sample drawing and inspect the output and receipt</li></ul><a class="btn ghost" href="#demo">Try it in your browser</a><a class="note" style="text-align:center;margin-top:8px" href="https://payhip.com/b/HMORd" target="_blank" rel="noopener">or download the offline demo</a></div>
-    <div class="card price main"><h3>Shop License</h3><div class="amt">$249 <small>one-time</small></div><ul><li>Clean output, unlimited batches at one site</li><li>Includes 12 months of rule-template updates</li><li>After that the app keeps working; further updates optional at $99/year</li><li>Email support; verify the download with the published SHA-256</li></ul><a class="btn primary payhip-buy-button" href="https://payhip.com/b/52Vxg" data-theme="none" data-product="52Vxg">Buy the Shop License - $249</a></div>
+    <div class="card price main"><h3>Shop License</h3><div class="amt">$249 <small>one-time</small></div><ul><li>Clean output, unlimited batches at one site</li><li>Includes 12 months of rule-template updates</li><li>After that the app keeps working; further updates optional at $99/year</li><li>Email support; verify the download with the published SHA-256</li></ul><a class="btn primary buy-license" href="https://payhip.com/buy?link=52Vxg" data-product="52Vxg">Buy the Shop License - $249</a></div>
   </div>
   <p class="note" style="margin-top:18px">CMMC consultants, RPOs and MSPs: a $999/year license covers all your client shops - <a href="https://payhip.com/MIKESKIM">message us through our store</a>.</p>
 </div></section>
@@ -167,7 +167,7 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 <section class="final"><div class="wrap">
   <h2>Stop stamping drawings by hand</h2>
   <p>Mark your next drawing package in minutes - with a receipt to show for it.</p>
-  <p class="cta" style="justify-content:center"><a class="btn primary payhip-buy-button" href="https://payhip.com/b/52Vxg" data-theme="none" data-product="52Vxg">Buy the Shop License - $249</a> <a class="btn ghost" href="#demo">Try the demo first</a></p>
+  <p class="cta" style="justify-content:center"><a class="btn primary buy-license" href="https://payhip.com/buy?link=52Vxg" data-product="52Vxg">Buy the Shop License - $249</a> <a class="btn ghost" href="#demo">Try the demo first</a></p>
 </div></section>
 
 <footer><div class="wrap">
@@ -176,12 +176,23 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   <p>This website uses the Google tag to measure ad visits and purchases. The CUI Margin Marker app itself (including the live demo above) makes no network connections and never sends your drawings anywhere.</p>
 </div></footer>
 <script>
-  // GA4: note when a visitor clicks a Buy button (checkout opens on Payhip).
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.payhip-buy-button');
-    if (a && window.gtag) gtag('event', 'begin_checkout', { send_to: 'G-PQY0G9BDEN', currency: 'USD', value: 249.0, items: [{ item_id: '52Vxg', item_name: 'CUI Margin Marker Shop License', price: 249.0 }] });
-  }, true);
+  // Buy buttons open Payhip's direct checkout for the Shop License. The Google Ads click id (if the visitor came
+  // from an ad) rides along as checkout metadata, so the paid order can be matched to the ad click. No personal data.
+  (function () {
+    function clickId() {
+      try { var u = new URLSearchParams(location.search); var g = u.get('gclid') || u.get('gbraid') || u.get('wbraid'); if (g) return g; } catch (e) {}
+      var m = document.cookie.match(/(?:^|; )_gcl_aw=([^;]+)/); if (m) { var p = decodeURIComponent(m[1]).split('.'); return p.slice(2).join('.'); }
+      m = document.cookie.match(/(?:^|; )_gcl_gb=([^;]+)/); if (m) { var q = decodeURIComponent(m[1]).split('.'); return q.slice(2).join('.'); }
+      return '';
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.buy-license');
+      if (!a) return;
+      var id = clickId(), url = 'https://payhip.com/buy?link=52Vxg' + (/^[\w-]{10,}$/.test(id) ? '&metadata[gclid]=' + encodeURIComponent(id) : '');
+      a.href = url;
+      if (window.gtag) gtag('event', 'begin_checkout', { send_to: 'G-PQY0G9BDEN', currency: 'USD', value: 249.0, items: [{ item_id: '52Vxg', item_name: 'CUI Margin Marker Shop License', price: 249.0 }] });
+    }, true);
+  })();
 </script>
-<script src="https://payhip.com/payhip.js" defer></script>
 </body>
 </html>
