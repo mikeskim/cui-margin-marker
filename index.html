@@ -18,6 +18,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18348056020');
+  gtag('config', 'G-PQY0G9BDEN');
 </script>
 
 <style>
@@ -174,6 +175,13 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   <p>Checkout, delivery and sales tax by Payhip. · <a href="https://payhip.com/MIKESKIM">Store</a></p>
   <p>This website uses the Google tag to measure ad visits and purchases. The CUI Margin Marker app itself (including the live demo above) makes no network connections and never sends your drawings anywhere.</p>
 </div></footer>
+<script>
+  // GA4: note when a visitor clicks a Buy button (checkout opens on Payhip).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.payhip-buy-button');
+    if (a && window.gtag) gtag('event', 'begin_checkout', { send_to: 'G-PQY0G9BDEN', currency: 'USD', value: 249.0, items: [{ item_id: '52Vxg', item_name: 'CUI Margin Marker Shop License', price: 249.0 }] });
+  }, true);
+</script>
 <script src="https://payhip.com/payhip.js" defer></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18348056020');
+  gtag('config', 'G-PQY0G9BDEN');
 </script>
 <script>
   // Purchase conversion for the Shop License. Payhip redirects here only for that product.
@@ -35,6 +36,7 @@
       'transaction_id': st.tx,
       'event_callback': function () { st.sent = true; save(); }
     });
+    gtag('event', 'shop_license_purchase', { send_to: 'G-PQY0G9BDEN', value: 249.0, currency: 'USD', transaction_id: st.tx });
   })();
 </script>
 <style>
